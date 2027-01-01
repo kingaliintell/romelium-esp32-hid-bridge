@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+windows/build/
+windows/dist/
+windows/*.spec
+firmware/build/
+firmware/sdkconfig
+firmware/dependencies.lock

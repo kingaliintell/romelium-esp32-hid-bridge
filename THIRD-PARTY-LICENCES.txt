@@ -1,0 +1,30 @@
+LICENCE RECORD - Romelium ESP32-S3 HID bridge, 2026-12-30
+
+Original code in this folder (arduino/RomeliumHidBridge/
+RomeliumHidBridge.ino, firmware/main/main.c,
+sender/romelium_sender.py, PROTOCOL.txt, README.txt):
+  Written for King Ali / Romelium. MIT licence: use, copy, modify,
+  ship, keep the copyright notice. No warranty.
+
+Libraries the Arduino sketch builds against (not copied into this
+folder, installed with the esp32 core in Arduino IDE Boards Manager):
+  arduino-esp32 core LGPL-2.1+    Espressif (USB, USBHIDKeyboard,
+                                   USBHIDMouse libraries)
+  TinyUSB            MIT          Ha Thach / TinyUSB contributors
+
+Libraries the ESP-IDF firmware builds against (not copied into this
+folder, downloaded at build time by ESP-IDF component manager):
+  ESP-IDF            Apache-2.0   Espressif
+  esp_tinyusb        Apache-2.0   Espressif (component wrapper)
+  TinyUSB            MIT          Ha Thach / TinyUSB contributors
+  FreeRTOS           MIT          Amazon / FreeRTOS.org
+
+Sender example dependency (Romelium side only, optional):
+  pyserial           BSD-3-Clause
+
+USB identifiers:
+  VID 0x303A is Espressif's. PID 0x4002 is a development placeholder.
+  Obtain your own VID/PID (or use a PID Espressif grants for the
+  chip) before distributing hardware. Do not use Apple's VID.
+
+No other code, assets, fonts, or text were copied from anywhere.

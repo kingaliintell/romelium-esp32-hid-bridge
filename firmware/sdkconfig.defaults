@@ -1,0 +1,4 @@
+CONFIG_IDF_TARGET="esp32s3"
+# Native USB is HID only: no CDC serial, no MSC storage on the Mac side.
+CONFIG_TINYUSB_CDC_ENABLED=n
+CONFIG_TINYUSB_MSC_ENABLED=n

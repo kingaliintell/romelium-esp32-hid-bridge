@@ -1,0 +1,49 @@
+ROMELIUM HID BRIDGE PROTOCOL v1
+Transport: USB serial (UART0), 115200 baud, 8N1, ASCII, one command
+per line, terminated by \n. Max line 95 chars. Case-sensitive.
+
+COMMANDS (Romelium -> bridge)
+  PING
+      -> PONG. Liveness check.
+  S
+      -> MOUNTED 1 if the Mac has enumerated/configured the HID,
+         MOUNTED 0 if not. (Current sketch only; firmware flashed
+         before 2027-01-01 answers ERR unknown command - reflash
+         the current sketch to get S. Verified live 2027-01-01.)
+  K <mod> [usage ...]
+      Keyboard state. <mod> and each <usage> are 2-digit hex.
+      Up to 6 usages (standard boot keyboard report).
+      "K 00" alone = all keys released.
+      Modifier bits: 01 L-Ctrl 02 L-Shift 04 L-Alt/Option 08 L-Cmd
+                     10 R-Ctrl 20 R-Shift 40 R-Alt       80 R-Cmd
+      Usage IDs are USB HID page 0x07: 04=a ... 1D=z, 1E=1 ... 27=0,
+      28=Enter 29=Esc 2A=Backspace 2B=Tab 2C=Space 39=CapsLock,
+      3A-45=F1-F12, 4F=Right 50=Left 51=Down 52=Up.
+      Example: K 08 2C   = Cmd+Space (Spotlight). Then K 00 releases.
+  M <dx> <dy> <btn> <wheel> <pan>
+      Mouse move. dx/dy/wheel/pan decimal -127..127 (clamped),
+      <btn> hex button state: 01 left, 02 right, 04 middle.
+      Example: M 40 -10 00 0 0
+      Sender splits bigger moves into several M lines.
+  B <btn>
+      Mouse buttons only, hex, no movement. B 01 down, B 00 up = click.
+  W <wheel> <pan>
+      Scroll only, decimal. Negative wheel = scroll down (Mac natural
+      scrolling may invert visually; that is a Mac setting).
+  R
+      Release everything: all keys up, all buttons up. Panic button.
+
+REPLIES (bridge -> Romelium)
+  ROMELIUM-HID READY   once at boot
+  PONG                 answer to PING
+  OK                   command sent to Mac
+  ERR <reason>         rejected, or Mac not plugged in / not ready
+  LED <hex>            unsolicited: Mac keyboard LED state changed
+                       (01 NumLock 02 CapsLock 04 ScrollLock)
+
+NOTES
+  - State commands, not events: K/B set the full current state each
+    time, so a lost line can never leave a key stuck forever; the
+    next state line fixes it. Send K 00 / B 00 to release.
+  - Nothing here can move files, open storage, or run code on the Mac.
+    Keyboard+mouse only, by design.
